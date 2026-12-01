@@ -1,0 +1,1755 @@
+```html
+<!DOCTYPE html>
+<html lang="bg" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AffiliateFlow BG — Генератор на постове & 10% Комисионни</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        emerald: {
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Допълнителни фини стилове за скролбар и плавни преходи */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.5);
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Горна навигация -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-none">
+                        AffiliateFlow <span class="text-emerald-600 dark:text-emerald-400">10%</span>
+                    </h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block mt-0.5">
+                        FB Генератор на постове & Партньорски комисионни (€) • КЛИЙН-ХОУМ ЕООД (ЕИК 204768362)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Навигационни табове (Десктоп) -->
+            <nav class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl">
+                <button onclick="switchTab('generator')" id="nav-generator" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-white dark:bg-slate-700 text-indigo-600 dark:text-white shadow-sm">
+                    <i data-lucide="wand-2" class="w-4 h-4"></i> Генератор на постове
+                </button>
+                <button onclick="switchTab('offers')" id="nav-offers" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                    <i data-lucide="briefcase" class="w-4 h-4"></i> Бизнеси & Оферти
+                </button>
+                <button onclick="switchTab('commissions')" id="nav-commissions" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                    <i data-lucide="euro" class="w-4 h-4"></i> Сделки & 10% Печалба
+                </button>
+                <button onclick="switchTab('history')" id="nav-history" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
+                    <i data-lucide="history" class="w-4 h-4"></i> Дневник групи
+                </button>
+            </nav>
+
+            <!-- Бутони за настройки и тема -->
+            <div class="flex items-center gap-2">
+                <button onclick="openSettingsModal()" title="API и системни настройки" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors flex items-center gap-1.5 text-xs font-medium">
+                    <i data-lucide="settings" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+                    <span class="hidden sm:inline" id="ai-status-badge">Шаблонен режим</span>
+                </button>
+                <button onclick="toggleTheme()" title="Смяна на светла/тъмна тема" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+                    <i data-lucide="moon" id="theme-icon-dark" class="w-4 h-4 hidden"></i>
+                    <i data-lucide="sun" id="theme-icon-light" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобилна навигация -->
+        <div class="md:hidden border-t border-slate-200 dark:border-slate-800 px-2 py-2 flex justify-around bg-white dark:bg-slate-900 overflow-x-auto">
+            <button onclick="switchTab('generator')" id="mob-generator" class="mob-tab-btn flex flex-col items-center px-3 py-1.5 rounded-lg text-xs font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50">
+                <i data-lucide="wand-2" class="w-4 h-4 mb-1"></i> Генератор
+            </button>
+            <button onclick="switchTab('offers')" id="mob-offers" class="mob-tab-btn flex flex-col items-center px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <i data-lucide="briefcase" class="w-4 h-4 mb-1"></i> Оферти
+            </button>
+            <button onclick="switchTab('commissions')" id="mob-commissions" class="mob-tab-btn flex flex-col items-center px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <i data-lucide="euro" class="w-4 h-4 mb-1"></i> 10% Печалба
+            </button>
+            <button onclick="switchTab('history')" id="mob-history" class="mob-tab-btn flex flex-col items-center px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <i data-lucide="history" class="w-4 h-4 mb-1"></i> Дневник
+            </button>
+        </div>
+    </header>
+
+    <!-- Главно съдържание -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Бърз KPI панел (Винаги видим) -->
+        <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+                <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                    <span>Оборот партньори</span>
+                    <i data-lucide="trending-up" class="w-4 h-4 text-indigo-500"></i>
+                </div>
+                <div class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white" id="kpi-turnover">0.00 €</div>
+            </div>
+
+            <div class="bg-gradient-to-br from-emerald-500/10 to-teal-500/10 dark:from-emerald-950/60 dark:to-teal-950/60 border border-emerald-500/30 rounded-2xl p-4 shadow-sm">
+                <div class="flex items-center justify-between text-emerald-700 dark:text-emerald-400 text-xs font-semibold mb-1">
+                    <span>Общо комисионни</span>
+                    <i data-lucide="wallet" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+                </div>
+                <div class="text-xl sm:text-2xl font-extrabold text-emerald-700 dark:text-emerald-300" id="kpi-total-commission">0.00 €</div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+                <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                    <span>Изплатени (€)</span>
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+                </div>
+                <div class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white" id="kpi-paid">0.00 €</div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+                <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                    <span>Чакащи (€)</span>
+                    <i data-lucide="clock" class="w-4 h-4 text-amber-500"></i>
+                </div>
+                <div class="text-xl sm:text-2xl font-bold text-amber-600 dark:text-amber-400" id="kpi-pending">0.00 €</div>
+            </div>
+
+            <div class="col-span-2 lg:col-span-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+                <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                    <span>Публикации (Групи/Ленти)</span>
+                    <i data-lucide="send" class="w-4 h-4 text-indigo-500"></i>
+                </div>
+                <div class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white" id="kpi-posts-count">0</div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- СЕКЦИЯ 2 (ОСНОВНА): ГЕНЕРАТОР НА ПОСТОВЕ ЗА FACEBOOK ГРУПИ И ЛЕНТИ -->
+        <!-- ===================================================================== -->
+        <section id="view-generator" class="fade-in space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Лява колона: Настройки на генерацията -->
+                <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5 h-fit">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+                                Генератор на FB постове
+                            </h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                Уникални варианти против спам филтри + 1-ви коментар
+                            </p>
+                        </div>
+                        <button onclick="switchTab('offers')" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+                            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Нова оферта
+                        </button>
+                    </div>
+
+                    <!-- Източник на данни: от каталог или ръчно -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                            1. Изберете партньорска оферта
+                        </label>
+                        <select id="gen-offer-select" onchange="loadOfferIntoGenerator()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                            <option value="custom">-- Ръчно въвеждане на данни по-долу --</option>
+                        </select>
+                    </div>
+
+                    <!-- Бърза редакция / директно въвеждане -->
+                    <div class="space-y-3 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Бизнес / Продукт *</label>
+                                <input type="text" id="gen-name" placeholder="Напр. ЕкоКлийн София" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm outline-none focus:border-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Сфера / Ниша</label>
+                                <select id="gen-niche" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm outline-none focus:border-indigo-500">
+                                    <option value="Строителство и ремонти">Строителство и ремонти</option>
+                                    <option value="Почистване">Почистване</option>
+                                    <option value="Дигитални услуги и софтуер">Дигитални услуги и софтуер</option>
+                                    <option value="Красота и здраве">Красота и здраве</option>
+                                    <option value="Автоуслуги">Автоуслуги</option>
+                                    <option value="Дом и градина">Дом и градина</option>
+                                    <option value="Онлайн магазини и стоки">Онлайн магазини и стоки</option>
+                                    <option value="Други">Други</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Цена (€)</label>
+                                <input type="number" step="0.01" id="gen-price" placeholder="65" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm outline-none focus:border-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Промокод</label>
+                                <input type="text" id="gen-code" placeholder="PROMO10" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm uppercase font-mono outline-none focus:border-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Тип</label>
+                                <select id="gen-type" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-2 text-sm outline-none focus:border-indigo-500">
+                                    <option value="Услуга">Услуга</option>
+                                    <option value="Физически продукт">Продукт</option>
+                                    <option value="Дигитален продукт">Дигитален</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Линк / Телефон / Viber за заявка</label>
+                            <input type="text" id="gen-link" placeholder="https://... или Viber: 0888 123 456" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm outline-none focus:border-indigo-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Ключови ползи и описание *</label>
+                            <textarea id="gen-benefits" rows="3" placeholder="Опишете накратко какъв проблем решава, какво включва офертата, отстъпка с кода..." class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm outline-none focus:border-indigo-500"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Канал / Формат -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+                            2. Къде ще публикувате (Канал & Формат)
+                        </label>
+                        <select id="gen-format" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="group_recommendation">Facebook Група – Отговор на търсене / Препоръка (естествен тон)</option>
+                            <option value="group_promo">Facebook Група – Кратка обява с промокод (анти-спам структура)</option>
+                            <option value="feed_story">Facebook Лента (Feed / Страница) – Сторителинг + 1-ви коментар</option>
+                            <option value="bullet_highlights">Списък с акценти и ползи (за визуална карта или кратък пост)</option>
+                        </select>
+                    </div>
+
+                    <!-- Тон и Брой варианти -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                                3. Тон на комуникация
+                            </label>
+                            <select id="gen-tone" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="friendly">Приятелски и препоръчителен</option>
+                                <option value="expert">Професионален и експертен</option>
+                                <option value="urgent">Спешна оферта / Ограничено време</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                                4. Брой варианти
+                            </label>
+                            <select id="gen-count" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="3">3 уникални варианта</option>
+                                <option value="5">5 уникални варианта</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Бутони за генериране -->
+                    <div class="pt-2 space-y-2.5">
+                        <button onclick="generatePosts(false)" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-700 hover:to-emerald-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="wand-2" class="w-4 h-4"></i>
+                            Генерирай уникални постове
+                        </button>
+
+                        <button onclick="generatePosts(true)" id="btn-gemini-generate" class="hidden w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-indigo-950 border border-indigo-500/40 hover:bg-slate-800 dark:hover:bg-indigo-900 text-indigo-300 font-semibold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="cpu" class="w-4 h-4 text-emerald-400"></i>
+                            Генерирай с Gemini AI (По-висока креативност)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Дясна колона: Резултати -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-5 py-3.5">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">
+                                Генерирани варианти за публикуване
+                            </h3>
+                        </div>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">
+                            Съвет: Ползвайте различен вариант за всяка FB група
+                        </span>
+                    </div>
+
+                    <!-- Контейнер с генерираните карти -->
+                    <div id="generated-results" class="space-y-4">
+                        <!-- Попълва се динамично от JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- СЕКЦИЯ 1: КАТАЛОГ НА ПАРТНЬОРСКИ БИЗНЕСИ И ОФЕРТИ (10% КОМИСИОННА) -->
+        <!-- ===================================================================== -->
+        <section id="view-offers" class="hidden fade-in space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Форма за добавяне/редакция на оферта -->
+                <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm h-fit">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 mb-4">
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2" id="offer-form-title">
+                            <i data-lucide="plus-square" class="w-5 h-5 text-emerald-600"></i>
+                            Добави партньорски бизнес
+                        </h2>
+                        <button type="button" onclick="resetOfferForm()" id="btn-cancel-edit" class="hidden text-xs text-slate-500 hover:text-slate-800 dark:hover:text-white">
+                            Откажи редакция
+                        </button>
+                    </div>
+
+                    <form id="offer-form" onsubmit="saveOffer(event)" class="space-y-3.5">
+                        <input type="hidden" id="offer-id">
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Име на бизнес / продукт / услуга *</label>
+                            <input type="text" id="offer-name" required placeholder="Напр. МайсторБГ Ремонти" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Сфера / Ниша *</label>
+                                <select id="offer-niche" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:border-indigo-500">
+                                    <option value="Строителство и ремонти">Строителство и ремонти</option>
+                                    <option value="Почистване">Почистване</option>
+                                    <option value="Дигитални услуги и софтуер">Дигитални услуги и софтуер</option>
+                                    <option value="Красота и здраве">Красота и здраве</option>
+                                    <option value="Автоуслуги">Автоуслуги</option>
+                                    <option value="Дом и градина">Дом и градина</option>
+                                    <option value="Онлайн магазини и стоки">Онлайн магазини и стоки</option>
+                                    <option value="Други">Други</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Тип оферта *</label>
+                                <select id="offer-type" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:border-indigo-500">
+                                    <option value="Услуга">Услуга</option>
+                                    <option value="Физически продукт">Физически продукт</option>
+                                    <option value="Дигитален продукт">Дигитален продукт</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Цена (€) *</label>
+                                <input type="number" step="0.01" min="0" id="offer-price" required placeholder="120.00" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:border-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Комисионна %</label>
+                                <input type="number" step="0.5" min="1" max="100" id="offer-commission" value="10" required class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm font-bold text-emerald-600 outline-none focus:border-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Промокод *</label>
+                                <input type="text" id="offer-code" required placeholder="WEAVER10" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm uppercase font-mono outline-none focus:border-indigo-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Целеви линк или телефон / Viber за заявки *</label>
+                            <input type="text" id="offer-link" required placeholder="https://partner-site.bg/?ref=weaver или Viber 0888..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Ключови ползи и описание *</label>
+                            <textarea id="offer-benefits" rows="3" required placeholder="Опишете основните предимства, гаранция, отстъпка за клиента..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            Запази в каталога
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Списък с активни партньорски оферти -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white">Каталог партньорски бизнеси</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Изберете оферта, за да генерирате веднага постове за нея</p>
+                        </div>
+                        <select id="filter-offers-niche" onchange="renderOffers()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-medium outline-none">
+                            <option value="ALL">Всички сфери</option>
+                            <option value="Строителство и ремонти">Строителство и ремонти</option>
+                            <option value="Почистване">Почистване</option>
+                            <option value="Дигитални услуги и софтуер">Дигитални услуги и софтуер</option>
+                            <option value="Красота и здраве">Красота и здраве</option>
+                            <option value="Автоуслуги">Автоуслуги</option>
+                            <option value="Дом и градина">Дом и градина</option>
+                            <option value="Онлайн магазини и стоки">Онлайн магазини и стоки</option>
+                            <option value="Други">Други</option>
+                        </select>
+                    </div>
+
+                    <div id="offers-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Попълва се динамично от JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- СЕКЦИЯ 3: ПРОСЛЕДЯВАНЕ НА СДЕЛКИ И КАЛКУЛАТОР НА 10% КОМИСИОННА (€) -->
+        <!-- ===================================================================== -->
+        <section id="view-commissions" class="hidden fade-in space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Форма за нова сделка -->
+                <div class="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm h-fit">
+                    <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-4 mb-4">
+                        <i data-lucide="badge-euro" class="w-5 h-5 text-emerald-600"></i>
+                        Регистрирай сделка / заявка
+                    </h2>
+
+                    <form onsubmit="addSale(event)" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Партньорска оферта *</label>
+                            <select id="sale-offer-select" onchange="updateSaleCommissionPreview()" required class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:border-emerald-500">
+                                <!-- Попълва се от JS -->
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Източник (FB Лента или име на група) *</label>
+                            <input type="text" id="sale-source" required placeholder="Напр. FB Група: Майстори София или FB Лента" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Клиент / Телефон / Бележка *</label>
+                            <input type="text" id="sale-client" required placeholder="Напр. Иван Петров - код PROMO10" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-500">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Стойност сделка (€) *</label>
+                                <input type="number" step="0.01" min="0.01" id="sale-amount" oninput="updateSaleCommissionPreview()" required placeholder="150.00" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-bold outline-none focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Статус</label>
+                                <select id="sale-status" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:border-emerald-500">
+                                    <option value="Чакаща">Чакаща</option>
+                                    <option value="Потвърдена">Потвърдена</option>
+                                    <option value="Изплатена">Изплатена</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Жив калкулатор на 10% комисионна -->
+                        <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 flex items-center justify-between">
+                            <div>
+                                <div class="text-xs text-emerald-700 dark:text-emerald-400 font-medium">Вашата комисионна (<span id="preview-comm-rate">10</span>%):</div>
+                                <div class="text-[11px] text-emerald-600/80 dark:text-emerald-500">Изчислява се автоматично в Евро</div>
+                            </div>
+                            <div class="text-xl font-extrabold text-emerald-700 dark:text-emerald-300" id="preview-comm-euro">0.00 €</div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            Запиши сделката
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Таблица със сделки и експорт -->
+                <div class="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4 mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-900 dark:text-white">Отчет на сделки и комисионни (€)</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Сменяйте статуса директно от таблицата при потвърждение или превод от бизнеса</p>
+                        </div>
+                        <button onclick="exportSalesCSV()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer">
+                            <i data-lucide="download" class="w-4 h-4 text-emerald-400"></i>
+                            Експорт CSV отчет
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto flex-1">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    <th class="py-3 px-2">Дата</th>
+                                    <th class="py-3 px-2">Бизнес / Оферта</th>
+                                    <th class="py-3 px-2">Източник & Клиент</th>
+                                    <th class="py-3 px-2 text-right">Сделка (€)</th>
+                                    <th class="py-3 px-2 text-right">Комисионна</th>
+                                    <th class="py-3 px-2">Статус</th>
+                                    <th class="py-3 px-2 text-right">Действие</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sales-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                                <!-- Попълва се динамично от JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- СЕКЦИЯ 4: ДНЕВНИК НА ПУБЛИКАЦИИТЕ (ЗА ИЗБЯГВАНЕ НА ДУБЛИРАНЕ В ГРУПИ) -->
+        <!-- ===================================================================== -->
+        <section id="view-history" class="hidden fade-in space-y-4">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4 mb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i data-lucide="history" class="w-5 h-5 text-indigo-600"></i>
+                            Дневник на публикуваните постове (FB Групи & Ленти)
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            Следете в коя Facebook група кога и коя оферта сте пуснали, за да не попадате в спам филтри.
+                        </p>
+                    </div>
+                    <button onclick="clearPublishHistory()" class="px-3 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-medium">
+                        Изчисти дневника
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                <th class="py-3 px-2">Дата и час</th>
+                                <th class="py-3 px-2">Бизнес / Оферта</th>
+                                <th class="py-3 px-2">Къде е публикувано (Група / Лента)</th>
+                                <th class="py-3 px-2">Начало на текста</th>
+                                <th class="py-3 px-2 text-right">Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                            <!-- Попълва се от JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Футър -->
+    <footer class="mt-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+                <div>
+                    <strong class="text-slate-800 dark:text-slate-200">КЛИЙН-ХОУМ ЕООД</strong> (ЕИК: <span class="font-mono text-slate-700 dark:text-slate-300">204768362</span>) • Управител: <strong class="text-slate-700 dark:text-slate-200">Цветелина Здравкова Стоянова</strong> • Тел.: <a href="tel:0884468329" class="text-indigo-600 dark:text-indigo-400 hover:underline">0884468329</a>
+                </div>
+                <div class="text-[11px] text-slate-400">
+                    Автор: <strong class="text-slate-600 dark:text-slate-300">L-Weaver-studio/ Tsvetelina Stoyanova</strong> • Валута: EUR (€)
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800/80 pt-3">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+                    <span>Имейли: <a href="mailto:lifeweaverlifeweaver@gmail.com" class="text-indigo-600 dark:text-indigo-400 hover:underline">lifeweaverlifeweaver@gmail.com</a>, <a href="mailto:cleanhomedeals@gmail.com" class="text-indigo-600 dark:text-indigo-400 hover:underline">cleanhomedeals@gmail.com</a></span>
+                </div>
+                <div class="text-center sm:text-right">
+                    Уебсайт: <a href="https://lifeweaverlifeweaver-hash.github.io/L-Weaver-Studio.github.io/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 hover:underline break-all">
+                        https://lifeweaverlifeweaver-hash.github.io/L-Weaver-Studio.github.io/
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- МОДАЛ: МАРКИРАНЕ КАТО ПУБЛИКУВАНО В ГРУПА / ЛЕНТА -->
+    <!-- ===================================================================== -->
+    <div id="publish-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 fade-in">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="check-circle" class="w-5 h-5 text-emerald-500"></i>
+                    Запиши публикацията в дневника
+                </h3>
+                <button onclick="closePublishModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+                Въведете името на Facebook групата или лентата, в която току-що публикувахте този вариант, за да следите историята си.
+            </p>
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Име на FB Група или Лента *</label>
+                <input type="text" id="publish-target-input" placeholder="Напр. FB Група: Строителство и ремонти България" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500">
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closePublishModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    Отказ
+                </button>
+                <button onclick="confirmPublishLog()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
+                    Запиши в дневника
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- МОДАЛ: НАСТРОЙКИ (GEMINI API КЛЮЧ ПО ИЗБОР + РЕЗЕРВНО КОПИЕ) -->
+    <!-- ===================================================================== -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 fade-in">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="settings" class="w-5 h-5 text-indigo-500"></i>
+                    Настройки на генератора и данните
+                </h3>
+                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Gemini API Ключ (По избор)
+                </label>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Приложението работи напълно безплатно и мигновено чрез вградения алгоритъм за уникални вариации. Ако въведете собствен Google Gemini API ключ, ще се отключи и бутон за AI генерация. Ключът се пази само във вашия браузър.
+                </p>
+                <input type="password" id="gemini-api-key-input" placeholder="AIzaSy..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-mono outline-none focus:border-indigo-500">
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <button onclick="resetDemoData()" class="px-3 py-2 rounded-xl border border-amber-300 dark:border-amber-800 text-amber-700 dark:text-amber-400 text-xs font-semibold hover:bg-amber-50 dark:hover:bg-amber-950/40">
+                    Възстанови примерните оферти
+                </button>
+                <div class="flex gap-2">
+                    <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        Затвори
+                    </button>
+                    <button onclick="saveSettings()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+                        Запази настройките
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast нотификации (вместо забранения alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT ЛОГИКА -->
+    <!-- ===================================================================== -->
+    <script>
+        // =========================================================================
+        // 0. ФИРМЕНИ ДАННИ НА ИЗПЪЛНИТЕЛ / ДОСТАВЧИК (КЛИЙН-ХОУМ ЕООД)
+        // =========================================================================
+        const COMPANY_INFO = {
+            name: 'КЛИЙН-ХОУМ ЕООД',
+            eik: '204768362',
+            manager: 'Цветелина Здравкова Стоянова',
+            phone: '0884468329',
+            emails: ['lifeweaverlifeweaver@gmail.com', 'cleanhomedeals@gmail.com'],
+            website: 'https://lifeweaverlifeweaver-hash.github.io/L-Weaver-Studio.github.io/',
+            author: 'L-Weaver-studio/ Tsvetelina Stoyanova'
+        };
+
+        // =========================================================================
+        // 1. НАЧАЛНИ ПРИМЕРНИ ДАННИ (3 РЕАЛИСТИЧНИ ПАРТНЬОРСКИ ОФЕРТИ В ЕВРО)
+        // =========================================================================
+        function buildContractText(payload) {
+            const emailsFormatted = COMPANY_INFO.emails.join(' / ');
+            const lines = [
+                `ДОГОВОР ЗА РЕКЛАМНИ, ПАРТНЬОРСКИ И/ИЛИ СОФТУЕРНИ УСЛУГИ № ${payload.contractNumber}`,
+                `Дата на сключване: ${payload.date}`,
+                `Валута на разплащанията: ЕВРО (EUR / €)`,
+                ``,
+                `1. СТРАНИ ПО ДОГОВОРА`,
+                `ИЗПЪЛНИТЕЛ / ДОСТАВЧИК: ${COMPANY_INFO.name}, ЕИК: ${COMPANY_INFO.eik}, представлявано от управителя ${COMPANY_INFO.manager}, телефон: ${COMPANY_INFO.phone}, електронна поща: ${emailsFormatted}, уебсайт: ${COMPANY_INFO.website} (разработка/автор: ${COMPANY_INFO.author}).`,
+                ``,
+                `ВЪЗЛОЖИТЕЛ / ПАРТНЬОР: ${payload.clientName}, ЕИК/ЕГН: ${payload.clientId || 'не е посочено'}, адрес/седалище: ${payload.clientAddress || 'не е посочен'}, представлявано от/лице за контакт: ${payload.clientContact || payload.clientName}, имейл: ${payload.clientEmail || 'не е посочен'}, телефон: ${payload.clientPhone || 'не е посочен'}.`,
+                ``,
+                `2. ПРЕДМЕТ НА ДОГОВОРА И ЦЕНОВ ПАКЕТ`,
+                `2.1. Изпълнителят предоставя на Възложителя услуги за популяризиране на бизнеси, услуги и/или продукти във Facebook групи и ленти, генериране на текстови варианти и/или достъп до софтуерната система AffiliateFlow 10% съгласно избрания ценови пакет: "${payload.packageName}".`,
+                `2.2. Фиксирана / базова цена на пакета (в евро): ${payload.packagePrice.toFixed(2)} €.`,
+                `2.3. Уговорена комисионна при модел с процент от продажба: ${payload.commissionRate}% върху стойността на реализираната сделка в евро (€) (промокод/референция: ${payload.promoCode || 'съгласно офертата'}).`,
+                `2.4. Сфера / бранш на популяризиране: ${payload.niche}.`,
+                ``,
+                `3. РАЗПРЕДЕЛЕНИЕ НА СРЕДСТВАТА (50% АДМИН ДЯЛ / СОФТУЕР И 50% БРАНШОВА РЕКЛАМА)`,
+                `3.1. Страните се съгласяват, че при отделно ползване на софтуера и/или съгласно вътрешния модел на системата се прилага правило: 50% административен дял (ползване/поддръжка на софтуера и администриране към ${COMPANY_INFO.name} / ${COMPANY_INFO.manager}) и 50% дял за специализирана реклама в групи по съответния бранш (към профила/направлението на Виктор Мариусов Андреев), след приспадане на приложими платежни такси (напр. PayPal), когато е приложимо.`,
+                ``,
+                `4. НАЧИНИ И РЕКВИЗИТИ ЗА ПЛАЩАНЕ (В ЕВРО — €)`,
+                `Плащанията се извършват по избор на страните чрез EasyPay, PayPal или банков превод (IBAN/BIC):`,
+                `- PayPal акаунт: https://paypal.biz/cleanhome8`,
+                `- Банкова сметка (административен дял / ${COMPANY_INFO.name} / Цветелина Здравкова Стоянова): IBAN BG03ESPY40040038432460, BIC: ESPYBGS1, Получател: Цветелина Здравкова Стоянова (${COMPANY_INFO.name}, ЕИК ${COMPANY_INFO.eik}).`,
+                `- Банкова сметка (специализирана реклама в групи по бранш): IBAN BG13ESPY40040015448906, BIC: ESPYBGS1, Получател: ВИКТОР МАРИУСОВ АНДРЕВ.`,
+                `- EasyPay: плащане на каса или онлайн през EasyPay с упоменаване на номера на договора (${payload.contractNumber}) и името на Възложителя.`,
+                ``,
+                `5. ОСОБЕНОСТИ НА СОЦИАЛНИТЕ МРЕЖИ И ОТГОВОРНОСТ`,
+                `5.1. Възложителят декларира, че рекламираните продукти/услуги са законни, не нарушават права на трети лица и отговарят на законите и правилата на платформите.`,
+                `5.2. Изпълнителят полага разумни професионални усилия за създаване на уникални текстови варианти и публикации във Facebook групи и ленти, но не гарантира конкретен алгоритмичен обхват, одобрение от администратори на чужди групи или брой продажби, освен когато е изрично уговорено друго в писмен анекс.`,
+                ``,
+                `6. ЕЛЕКТРОННО ПОДПИСВАНЕ И ЗАЩИТА НА ЛИЧНИ ДАННИ`,
+                `6.1. Настоящият договор се сключва и подписва електронно чрез попълване на данните за подписване, приемане на условията и потвърждаване с код в системата, като страните признават електронния запис с уникален идентификатор и контролен код за достоверно волеизявление.`,
+                `6.2. Личните данни на страните се обработват единствено за сключване, администриране и изпълнение на настоящия договор и счетоводно/правно отчитане на ${COMPANY_INFO.name} (ЕИК ${COMPANY_INFO.eik}).`,
+                ``,
+                `ПОДПИСИ НА СТРАНИТЕ:`,
+                `За Изпълнител / Доставчик (${COMPANY_INFO.name}, ЕИК ${COMPANY_INFO.eik}): ${COMPANY_INFO.manager} (Управител) — Тел.: ${COMPANY_INFO.phone} | Имейли: ${emailsFormatted}`,
+                `За Възложител / Партньор: ${payload.signerName || '___________________________'} (Код за потвърждение: ${payload.verificationCode || '________'})`
+            ];
+            return lines.join('\n');
+        }
+        ];
+
+        const DEFAULT_SALES = [
+            {
+                id: 'sale_1',
+                date: new Date().toISOString().split('T')[0],
+                offerId: 'off_1',
+                offerName: 'ЕкоКлийн Про – Дълбоко пране на мека мебел',
+                source: 'FB Група: Майки и дом София',
+                client: 'Мария Иванова (код CLEAN10)',
+                amount: 80.00,
+                commissionRate: 10,
+                commissionEuro: 8.00,
+                status: 'Изплатена'
+            },
+            {
+                id: 'sale_2',
+                date: new Date().toISOString().split('T')[0],
+                offerId: 'off_2',
+                offerName: 'ТермоДом – Монтаж и профилактика на климатици',
+                source: 'FB Лента (Feed)',
+                client: 'Георги Димитров (код TERMO10)',
+                amount: 140.00,
+                commissionRate: 10,
+                commissionEuro: 14.00,
+                status: 'Потвърдена'
+            }
+        ];
+
+        // Състояние на приложението
+        let state = {
+            offers: [],
+            sales: [],
+            history: [],
+            geminiApiKey: '',
+            darkMode: false
+        };
+
+        let pendingLogEntry = null;
+
+        // =========================================================================
+        // 2. ИНИЦИАЛИЗАЦИЯ И LOCALSTORAGE
+        // =========================================================================
+        function initApp() {
+            try {
+                const savedOffers = localStorage.getItem('af_offers');
+                const savedSales = localStorage.getItem('af_sales');
+                const savedHistory = localStorage.getItem('af_history');
+                const savedKey = localStorage.getItem('af_gemini_key');
+                const savedTheme = localStorage.getItem('af_theme');
+
+                state.offers = savedOffers ? JSON.parse(savedOffers) : [...DEFAULT_OFFERS];
+                state.sales = savedSales ? JSON.parse(savedSales) : [...DEFAULT_SALES];
+                state.history = savedHistory ? JSON.parse(savedHistory) : [];
+                state.geminiApiKey = savedKey || '';
+                state.darkMode = savedTheme === 'dark';
+
+                if (!savedOffers) saveAllToStorage();
+            } catch (e) {
+                console.error('Грешка при зареждане от LocalStorage:', e);
+                state.offers = [...DEFAULT_OFFERS];
+                state.sales = [...DEFAULT_SALES];
+            }
+
+            applyTheme();
+            updateAIStatusUI();
+            populateOfferDropdowns();
+            renderOffers();
+            renderSales();
+            renderHistory();
+            updateKPIs();
+
+            // Зареждаме първата оферта в генератора по подразбиране
+            if (state.offers.length > 0) {
+                document.getElementById('gen-offer-select').value = state.offers[0].id;
+                loadOfferIntoGenerator();
+                generatePosts(false);
+            }
+
+            lucide.createIcons();
+        }
+
+        function saveAllToStorage() {
+            try {
+                localStorage.setItem('af_offers', JSON.stringify(state.offers));
+                localStorage.setItem('af_sales', JSON.stringify(state.sales));
+                localStorage.setItem('af_history', JSON.stringify(state.history));
+                localStorage.setItem('af_gemini_key', state.geminiApiKey);
+            } catch (e) {
+                showToast('Неуспешно запазване в паметта на браузъра.', 'error');
+            }
+        }
+
+        // =========================================================================
+        // 3. НАВИГАЦИЯ И ТЕМА
+        // =========================================================================
+        function switchTab(tabName) {
+            const views = ['generator', 'offers', 'commissions', 'history'];
+            views.forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                const navBtn = document.getElementById(`nav-${v}`);
+                const mobBtn = document.getElementById(`mob-${v}`);
+
+                if (v === tabName) {
+                    el.classList.remove('hidden');
+                    if (navBtn) {
+                        navBtn.classList.add('bg-white', 'dark:bg-slate-700', 'text-indigo-600', 'dark:text-white', 'shadow-sm');
+                        navBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+                    }
+                    if (mobBtn) {
+                        mobBtn.classList.add('text-indigo-600', 'dark:text-indigo-400', 'bg-indigo-50', 'dark:bg-indigo-950/50');
+                        mobBtn.classList.remove('text-slate-500', 'dark:text-slate-400');
+                    }
+                } else {
+                    el.classList.add('hidden');
+                    if (navBtn) {
+                        navBtn.classList.remove('bg-white', 'dark:bg-slate-700', 'text-indigo-600', 'dark:text-white', 'shadow-sm');
+                        navBtn.classList.add('text-slate-600', 'dark:text-slate-300');
+                    }
+                    if (mobBtn) {
+                        mobBtn.classList.remove('text-indigo-600', 'dark:text-indigo-400', 'bg-indigo-50', 'dark:bg-indigo-950/50');
+                        mobBtn.classList.add('text-slate-500', 'dark:text-slate-400');
+                    }
+                }
+            });
+            lucide.createIcons();
+        }
+
+        function toggleTheme() {
+            state.darkMode = !state.darkMode;
+            localStorage.setItem('af_theme', state.darkMode ? 'dark' : 'light');
+            applyTheme();
+        }
+
+        function applyTheme() {
+            const html = document.documentElement;
+            const iconDark = document.getElementById('theme-icon-dark');
+            const iconLight = document.getElementById('theme-icon-light');
+            if (state.darkMode) {
+                html.classList.add('dark');
+                iconDark.classList.remove('hidden');
+                iconLight.classList.add('hidden');
+            } else {
+                html.classList.remove('dark');
+                iconDark.classList.add('hidden');
+                iconLight.classList.remove('hidden');
+            }
+        }
+
+        // =========================================================================
+        // 4. УПРАВЛЕНИЕ НА КАТАЛОГА С ПАРТНЬОРСКИ БИЗНЕСИ И ОФЕРТИ
+        // =========================================================================
+        function saveOffer(event) {
+            event.preventDefault();
+            const idInput = document.getElementById('offer-id').value;
+            const name = document.getElementById('offer-name').value.trim();
+            const niche = document.getElementById('offer-niche').value;
+            const type = document.getElementById('offer-type').value;
+            const price = parseFloat(document.getElementById('offer-price').value) || 0;
+            const commissionRate = parseFloat(document.getElementById('offer-commission').value) || 10;
+            const code = document.getElementById('offer-code').value.trim().toUpperCase();
+            const link = document.getElementById('offer-link').value.trim();
+            const benefits = document.getElementById('offer-benefits').value.trim();
+
+            if (!name || !benefits) {
+                showToast('Моля, попълнете име и ключови ползи.', 'error');
+                return;
+            }
+
+            if (idInput) {
+                const idx = state.offers.findIndex(o => o.id === idInput);
+                if (idx !== -1) {
+                    state.offers[idx] = { id: idInput, name, niche, type, price, commissionRate, code, link, benefits };
+                    showToast('Партньорската оферта е обновена!', 'success');
+                }
+            } else {
+                const newOffer = {
+                    id: 'off_' + Date.now(),
+                    name, niche, type, price, commissionRate, code, link, benefits
+                };
+                state.offers.unshift(newOffer);
+                showToast('Новият бизнес е добавен в каталога!', 'success');
+            }
+
+            saveAllToStorage();
+            resetOfferForm();
+            populateOfferDropdowns();
+            renderOffers();
+        }
+
+        function editOffer(id) {
+            const offer = state.offers.find(o => o.id === id);
+            if (!offer) return;
+
+            document.getElementById('offer-id').value = offer.id;
+            document.getElementById('offer-name').value = offer.name;
+            document.getElementById('offer-niche').value = offer.niche;
+            document.getElementById('offer-type').value = offer.type;
+            document.getElementById('offer-price').value = offer.price;
+            document.getElementById('offer-commission').value = offer.commissionRate;
+            document.getElementById('offer-code').value = offer.code;
+            document.getElementById('offer-link').value = offer.link;
+            document.getElementById('offer-benefits').value = offer.benefits;
+
+            document.getElementById('offer-form-title').innerHTML = `<i data-lucide="edit-3" class="w-5 h-5 text-indigo-500"></i> Редакция на оферта`;
+            document.getElementById('btn-cancel-edit').classList.remove('hidden');
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetOfferForm() {
+            document.getElementById('offer-form').reset();
+            document.getElementById('offer-id').value = '';
+            document.getElementById('offer-commission').value = 10;
+            document.getElementById('offer-form-title').innerHTML = `<i data-lucide="plus-square" class="w-5 h-5 text-emerald-600"></i> Добави партньорски бизнес`;
+            document.getElementById('btn-cancel-edit').classList.add('hidden');
+            lucide.createIcons();
+        }
+
+        function deleteOffer(id) {
+            state.offers = state.offers.filter(o => o.id !== id);
+            saveAllToStorage();
+            populateOfferDropdowns();
+            renderOffers();
+            showToast('Офертата беше премахната.', 'info');
+        }
+
+        function useOfferInGenerator(id) {
+            switchTab('generator');
+            const select = document.getElementById('gen-offer-select');
+            select.value = id;
+            loadOfferIntoGenerator();
+            generatePosts(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function populateOfferDropdowns() {
+            const genSelect = document.getElementById('gen-offer-select');
+            const saleSelect = document.getElementById('sale-offer-select');
+            const currentGenVal = genSelect.value;
+
+            genSelect.innerHTML = `<option value="custom">-- Ръчно въвеждане на данни по-долу --</option>`;
+            saleSelect.innerHTML = ``;
+
+            state.offers.forEach(offer => {
+                const commEuro = ((offer.price * offer.commissionRate) / 100).toFixed(2);
+                const opt1 = document.createElement('option');
+                opt1.value = offer.id;
+                opt1.textContent = `${offer.name} (${offer.price.toFixed(2)} € | +${commEuro} € печалба)`;
+                genSelect.appendChild(opt1);
+
+                const opt2 = document.createElement('option');
+                opt2.value = offer.id;
+                opt2.textContent = `${offer.name} (${offer.commissionRate}% комисионна)`;
+                saleSelect.appendChild(opt2);
+            });
+
+            if (state.offers.some(o => o.id === currentGenVal)) {
+                genSelect.value = currentGenVal;
+            }
+            updateSaleCommissionPreview();
+        }
+
+        function renderOffers() {
+            const container = document.getElementById('offers-list');
+            const filterNiche = document.getElementById('filter-offers-niche').value;
+            const filtered = filterNiche === 'ALL'
+                ? state.offers
+                : state.offers.filter(o => o.niche === filterNiche);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 text-center text-slate-500 dark:text-slate-400">
+                        Няма добавени оферти в тази категория. Добавете нов бизнес от формата вляво.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(offer => {
+                const profitPerSale = ((offer.price * offer.commissionRate) / 100).toFixed(2);
+                return `
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:border-indigo-400 dark:hover:border-indigo-600 transition-all">
+                        <div class="space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                                    ${escapeHTML(offer.niche)}
+                                </span>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+                                    ${offer.commissionRate}% (+${profitPerSale} €)
+                                </span>
+                            </div>
+
+                            <div>
+                                <h4 class="font-bold text-slate-900 dark:text-white text-base leading-snug">${escapeHTML(offer.name)}</h4>
+                                <div class="flex items-center gap-3 mt-1 text-xs text-slate-500 dark:text-slate-400">
+                                    <span>${escapeHTML(offer.type)}</span>
+                                    <span>•</span>
+                                    <span class="font-bold text-slate-800 dark:text-slate-200">Цена: ${offer.price.toFixed(2)} €</span>
+                                    <span>•</span>
+                                    <span class="font-mono font-semibold text-indigo-600 dark:text-indigo-400">${escapeHTML(offer.code)}</span>
+                                </div>
+                            </div>
+
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+                                ${escapeHTML(offer.benefits)}
+                            </p>
+                        </div>
+
+                        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                            <button onclick="useOfferInGenerator('${offer.id}')" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Генерирай постове
+                            </button>
+                            <button onclick="editOffer('${offer.id}')" title="Редактирай" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="deleteOffer('${offer.id}')" title="Изтрий" class="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 5. ИНТЕЛИГЕНТЕН ГЕНЕРАТОР НА УНИКАЛНИ ПОСТОВЕ (АЛГОРИТЪМ + GEMINI API)
+        // =========================================================================
+        function loadOfferIntoGenerator() {
+            const selectedId = document.getElementById('gen-offer-select').value;
+            if (selectedId === 'custom') return;
+
+            const offer = state.offers.find(o => o.id === selectedId);
+            if (!offer) return;
+
+            document.getElementById('gen-name').value = offer.name;
+            document.getElementById('gen-niche').value = offer.niche;
+            document.getElementById('gen-price').value = offer.price;
+            document.getElementById('gen-code').value = offer.code;
+            document.getElementById('gen-type').value = offer.type;
+            document.getElementById('gen-link').value = offer.link;
+            document.getElementById('gen-benefits').value = offer.benefits;
+        }
+
+        function pickRandom(arr, exclude = []) {
+            const available = arr.filter(item => !exclude.includes(item));
+            const pool = available.length > 0 ? available : arr;
+            return pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        // Вграден богат речник за вариации на български език против спам филтри
+        function buildAlgorithmicVariants(data, format, tone, count) {
+            const results = [];
+            const usedOpeners = [];
+            const usedClosers = [];
+
+            const priceText = data.price ? `${parseFloat(data.price).toFixed(2)} €` : '';
+            const codeText = data.code ? data.code.toUpperCase() : '';
+
+            // Разбиваме ползите на отделни изречения за пренареждане
+            const sentences = data.benefits
+                .split(/[.!?]+/)
+                .map(s => s.trim())
+                .filter(s => s.length > 3);
+
+            const openersByFormatAndTone = {
+                group_recommendation: {
+                    friendly: [
+                        `Здравейте на всички! Понеже често в групата се пита за надеждно решение в сферата на „${data.niche}“, споделям нещо изпробвано:`,
+                        `Привет, група! Ако някой в момента търси коректно изпълнение и добра оферта за ${data.name}, оставям полезна насока:`,
+                        `Здравейте! Виждам, че доста хора тук се интересуват от темата (${data.niche}) — ето един проверен вариант, който спестява време и нерви:`,
+                        `Добър ден на групата! Искам да препоръчам ${data.name}, защото вече няколко познати останаха много доволни от резултата:`,
+                        `Здравейте! За тези, които търсят качествена ${data.type.toLowerCase()} без излишно оскъпяване, вижте това предложение:`
+                    ],
+                    expert: [
+                        `Колеги и участници в групата, при избор на ${data.type.toLowerCase()} в категория „${data.niche}“ най-важни са гаранцията и реалната стойност. Ето конкретно решение:`,
+                        `Полезна информация за търсещите професионално изпълнение (${data.niche}): ${data.name} предлага отлично съотношение цена–качество.`,
+                        `За хората в групата, които държат на сигурност и ясни условия при ${data.niche} — обръщам внимание на ${data.name}:`,
+                        `Кратък практичен съвет за всеки, на когото предстои избор в областта на ${data.niche}:`,
+                        `Ако сравнявате оферти за ${data.name}, ето защо това предложение се откроява с конкретни параметри:`
+                    ],
+                    urgent: [
+                        `Внимание за търсещите в групата! В момента има активни специални условия за ${data.name} (сфера: ${data.niche}):`,
+                        `Бързо включване за хората от групата — тази седмица важи преференциална оферта за ${data.name}:`,
+                        `Ако отлагате решението за ${data.niche}, сега е моментът да се възползвате от промоционалните условия на ${data.name}:`,
+                        `Полезна находка за групата днес: ${data.name} дава специална отстъпка с промокод за ограничен брой заявки:`,
+                        `Специално за членовете на групата, които търсят ${data.type.toLowerCase()} веднага — вижте активната оферта:`
+                    ]
+                },
+                group_promo: {
+                    friendly: [
+                        `✨ Полезно предложение в категория ${data.niche}: ${data.name}`,
+                        `👍 Проверена оферта с отстъпка: ${data.name}`,
+                        `📌 Запазете си тази оферта, ако ви предстои: ${data.name}`,
+                        `💡 Практично решение за всеки дом и бизнес: ${data.name}`,
+                        `🤝 Партньорска препоръка с бонус код: ${data.name}`
+                    ],
+                    expert: [
+                        `✅ Професионално решение (${data.niche}): ${data.name}`,
+                        `📋 Оферта с фиксирани условия и гаранция: ${data.name}`,
+                        `🎯 Доказано качество в сферата на ${data.niche}: ${data.name}`,
+                        `🔹 Експертен избор: ${data.name}`,
+                        `📊 Висока ефективност и коректно обслужване: ${data.name}`
+                    ],
+                    urgent: [
+                        `🔥 Ограничена оферта с промокод: ${data.name}`,
+                        `⏳ Специални условия само сега: ${data.name}`,
+                        `⚡ Бърза заявка с отстъпка: ${data.name}`,
+                        `🎁 Бонус при поръчка тази седмица: ${data.name}`,
+                        `🚀 Топ предложение в ${data.niche}: ${data.name}`
+                    ]
+                },
+                feed_story: {
+                    friendly: [
+                        `Знаете ли колко трудно се намира коректно и работещо решение, когато стане дума за ${data.niche.toLowerCase()}? Много хора губят време и средства в проби, преди да попаднат на точния екип или продукт.`,
+                        `Често ме питате кое наистина си заслужава в сферата на ${data.niche.toLowerCase()} и как да избегнем неприятните изненади. Днес споделям с вас ${data.name}.`,
+                        `Когато искаме сигурен резултат без излишно главоболие, детайлите правят разликата. Точно затова реших да ви представя ${data.name}.`,
+                        `Добрите препоръки се споделят! Ако в момента планирате нещо в посока ${data.niche.toLowerCase()}, отделете 30 секунди за това предложение.`,
+                        `Понякога едно правилно решение ни спестява дни търсене. Ето защо все повече клиенти избират ${data.name}:`
+                    ],
+                    expert: [
+                        `В сектора „${data.niche}“ качеството се познава по ясните условия, спазените срокове и реалната полза за клиента. ${data.name} отговаря точно на тези критерии.`,
+                        `Как да изберем надеждна ${data.type.toLowerCase()} без компромис? Събрах най-важните предимства на ${data.name}, които го правят предпочитан избор.`,
+                        `Инвестицията в качествено изпълнение винаги се изплаща многократно. Вижте какво получавате с ${data.name}:`,
+                        `Пазарът е пълен с обещания, но реалните резултати говорят сами. Ето фактите зад ${data.name}:`,
+                        `За хората, които ценят времето си и търсят висок стандарт при ${data.niche.toLowerCase()} — представям ви ${data.name}.`
+                    ],
+                    urgent: [
+                        `Ако отдавна обмисляте да решите въпроса с ${data.niche.toLowerCase()}, не чакайте последния момент, когато графиците са запълнени и цените растат.`,
+                        `Времето и бюджетът са ценни — затова днес споделям активна възможност да получите ${data.name} при преференциални условия.`,
+                        `Специалните оферти не траят вечно! В момента можете да се възползвате от ${data.name} с допълнителен бонус при заявка.`,
+                        `Само за ограничен период: получете пълния пакет на ${data.name} с включена отстъпка чрез нашия партньорски код.`,
+                        `Действайте навреме и си осигурете спокойствие — вижте как да заявите ${data.name} още днес:`
+                    ]
+                },
+                bullet_highlights: {
+                    friendly: [
+                        `🌟 Защо да изберете ${data.name}?`,
+                        `✨ Най-важното за ${data.name} накратко:`,
+                        `💡 3 причини да се възползвате от ${data.name}:`,
+                        `👍 Какво печелите с ${data.name}:`,
+                        `📌 Кратък преглед на офертата: ${data.name}`
+                    ],
+                    expert: [
+                        `📋 Основни предимства на ${data.name}:`,
+                        `✅ Ключови параметри и ползи — ${data.name}:`,
+                        `🎯 Какво включва решението ${data.name}:`,
+                        `🔹 Професионален профил на офертата ${data.name}:`,
+                        `📊 Обобщение на ползите от ${data.name}:`
+                    ],
+                    urgent: [
+                        `🔥 Топ акценти от промо офертата ${data.name}:`,
+                        `⚡ Вземете предимство още днес с ${data.name}:`,
+                        `🎁 Какво получавате при заявка за ${data.name} сега:`,
+                        `⏳ Активна оферта с бонус — ${data.name}:`,
+                        `🚀 Бърз преглед на специалното предложение ${data.name}:`
+                    ]
+                }
+            };
+
+            const closers = [
+                `👉 За повече детайли и директна заявка вижте първия коментар отдолу!`,
+                `👇 Оставям линка и кода за отстъпка в първия коментар под поста, за да ги намерите лесно.`,
+                `💬 Ако имате въпроси, пишете в коментар или използвайте данните за връзка в първия коментар!`,
+                `✅ Заявете бързо и лесно чрез информацията в първия коментар (не забравяйте промокода!).`,
+                `📩 Пълните условия и контакт за директна поръчка са в първия коментар под публикацията.`
+            ];
+
+            for (let i = 0; i < count; i++) {
+                const opener = pickRandom(openersByFormatAndTone[format][tone], usedOpeners);
+                usedOpeners.push(opener);
+
+                const closer = pickRandom(closers, usedClosers);
+                usedClosers.push(closer);
+
+                // Разбъркваме или форматираме изреченията за ползите различно за всеки вариант
+                let bodyText = '';
+                if (sentences.length > 1) {
+                    const rotated = [...sentences.slice(i % sentences.length), ...sentences.slice(0, i % sentences.length)];
+                    if (format === 'bullet_highlights' || i % 2 === 1) {
+                        const bullets = ['✔️', '🔹', '✅', '⭐', '🔸'];
+                        const bIcon = bullets[i % bullets.length];
+                        bodyText = rotated.map(s => `${bIcon} ${s}.`).join('\n');
+                    } else {
+                        bodyText = rotated.map(s => s + '.').join(' ');
+                    }
+                } else {
+                    bodyText = data.benefits;
+                }
+
+                const priceBlock = priceText ? `💶 Ориентировъчна цена: ${priceText}` : '';
+                const codeBlock = codeText ? `🏷️ Промокод за отстъпка/бонус: ${codeText}` : '';
+                const metaLine = [priceBlock, codeBlock].filter(Boolean).join(' | ');
+
+                let postText = '';
+                if (format === 'feed_story') {
+                    postText = `${opener}\n\n${bodyText}\n\n${metaLine ? metaLine + '\n\n' : ''}${closer}`;
+                } else if (format === 'group_recommendation') {
+                    postText = `${opener}\n\n${bodyText}\n\n${metaLine ? metaLine + '\n' : ''}${closer}`;
+                } else if (format === 'group_promo') {
+                    postText = `${opener}\n\n${bodyText}\n\n${metaLine ? metaLine + '\n' : ''}${closer}`;
+                } else {
+                    postText = `${opener}\n\n${bodyText}\n\n${metaLine ? metaLine + '\n\n' : ''}${closer}`;
+                }
+
+                // Генериране на чист 1-ви коментар (където стои линкът/телефонът, за да не реже FB обхвата)
+                const commentTemplates = [
+                    `🔗 Директна заявка и повече информация тук:\n${data.link || 'Пишете ни на лично съобщение за връзка.'}\n${codeText ? `🎁 Въведете или споменете промокод: ${codeText}` : ''}`,
+                    `📌 Ето данните за контакт и поръчка за ${data.name}:\n${data.link || 'Свържете се с нас на ЛС.'}\n${codeText ? `✅ Код за преференциални условия: ${codeText}` : ''}`,
+                    `👉 Линк / Контакт за директно записване:\n${data.link || 'Изпратете съобщение тук.'}\n${codeText ? `🏷️ Не забравяйте промокод ${codeText}!` : ''}`
+                ];
+
+                results.push({
+                    title: `Вариант #${i + 1}`,
+                    post: postText.trim(),
+                    firstComment: commentTemplates[i % commentTemplates.length].trim()
+                });
+            }
+
+            return results;
+        }
+
+        async function generatePosts(useGemini = false) {
+            const data = {
+                name: document.getElementById('gen-name').value.trim(),
+                niche: document.getElementById('gen-niche').value,
+                price: document.getElementById('gen-price').value,
+                code: document.getElementById('gen-code').value.trim(),
+                type: document.getElementById('gen-type').value,
+                link: document.getElementById('gen-link').value.trim(),
+                benefits: document.getElementById('gen-benefits').value.trim()
+            };
+
+            const format = document.getElementById('gen-format').value;
+            const tone = document.getElementById('gen-tone').value;
+            const count = parseInt(document.getElementById('gen-count').value) || 3;
+
+            if (!data.name || !data.benefits) {
+                showToast('Въведете поне име на бизнес/продукт и ключови ползи.', 'error');
+                return;
+            }
+
+            const resultsContainer = document.getElementById('generated-results');
+
+            if (useGemini && state.geminiApiKey) {
+                resultsContainer.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center space-y-3">
+                        <div class="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+                        <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">Gemini AI създава уникални варианти на български...</p>
+                    </div>
+                `;
+                try {
+                    const aiVariants = await fetchGeminiVariants(data, format, tone, count);
+                    renderGeneratedCards(aiVariants, data.name);
+                    return;
+                } catch (err) {
+                    console.error(err);
+                    showToast('Грешка с Gemini API. Използван е вграденият генератор.', 'error');
+                }
+            }
+
+            const variants = buildAlgorithmicVariants(data, format, tone, count);
+            renderGeneratedCards(variants, data.name);
+        }
+
+        async function fetchGeminiVariants(data, format, tone, count) {
+            const prompt = `Ти си експерт по Facebook маркетинг и афилиейт копирайтинг на български език.
+Създай точно ${count} напълно различни, естествени и ангажиращи рекламни поста за Facebook за следния партньорски бизнес/продукт:
+- Име: ${data.name}
+- Сфера: ${data.niche}
+- Тип: ${data.type}
+- Цена: ${data.price ? data.price + ' €' : 'по договаряне'}
+- Промокод: ${data.code || 'няма'}
+- Линк/Контакт (да се сложи в Първия коментар, а не в основния пост): ${data.link || 'на лично съобщение'}
+- Ползи и описание: ${data.benefits}
+- Формат: ${format}
+- Тон: ${tone}
+
+Правила:
+1. Всеки вариант трябва да има различно начало, различна структура и различен призив към действие (CTA), за да не бъде блокиран от спам филтрите във Facebook групи.
+2. Не слагай външния линк директно в текста на поста — насочи читателя към „първия коментар отдолу“.
+3. Върни отговора САМО като валиден JSON масив от обекти със структура: [{"title": "Вариант #1", "post": "...", "firstComment": "..."}] без markdown ограждения.`;
+
+            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: prompt }] }],
+                    generationConfig: { temperature: 0.9 }
+                })
+            });
+
+            if (!response.ok) throw new Error('API Error');
+            const json = await response.json();
+            let rawText = json.candidates[0].content.parts[0].text.trim();
+            rawText = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+            return JSON.parse(rawText);
+        }
+
+        function renderGeneratedCards(variants, offerName) {
+            const container = document.getElementById('generated-results');
+            container.innerHTML = variants.map((v, index) => {
+                const cardId = `variant_${index}`;
+                return `
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4 fade-in">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i> ${escapeHTML(v.title)}
+                            </span>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button onclick="copyTextFromElement('${cardId}_post', 'Текстът на поста е копиран!')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Копирай поста
+                                </button>
+                                <button onclick="copyTextFromElement('${cardId}_comment', 'Първият коментар е копиран!')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">
+                                    <i data-lucide="message-square" class="w-3.5 h-3.5 text-emerald-500"></i> Копирай 1-ви коментар
+                                </button>
+                                <button onclick="openPublishModal('${escapeAttr(offerName)}', '${cardId}_post')" class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">
+                                    <i data-lucide="check-check" class="w-3.5 h-3.5"></i> Публикувано
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Редактируем текст на поста -->
+                        <div>
+                            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Основен текст на поста (може да редактирате директно)</label>
+                            <textarea id="${cardId}_post" rows="6" class="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5 text-sm text-slate-800 dark:text-slate-200 leading-relaxed outline-none focus:border-indigo-500">${escapeHTML(v.post)}</textarea>
+                        </div>
+
+                        <!-- Текст за първи коментар -->
+                        <div class="bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/50 rounded-xl p-3">
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1 flex items-center gap-1">
+                                <i data-lucide="corner-down-right" class="w-3.5 h-3.5"></i> Текст за 1-ви коментар (линк & промокод)
+                            </label>
+                            <textarea id="${cardId}_comment" rows="2" class="w-full bg-transparent text-xs text-slate-700 dark:text-slate-300 outline-none resize-none">${escapeHTML(v.firstComment)}</textarea>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Копиране в клипборда чрез document.execCommand('copy') (съвместимо с iFrame ограничения)
+        function copyTextFromElement(elementId, successMessage) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.select();
+            el.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast(successMessage, 'success');
+            } catch (err) {
+                showToast('Неуспешно копиране. Маркирайте текста ръчно.', 'error');
+            }
+            window.getSelection().removeAllRanges();
+        }
+
+        // =========================================================================
+        // 6. ДНЕВНИК НА ПУБЛИКАЦИИТЕ В ГРУПИ И ЛЕНТИ
+        // =========================================================================
+        function openPublishModal(offerName, textareaId) {
+            const textEl = document.getElementById(textareaId);
+            pendingLogEntry = {
+                offerName: offerName,
+                snippet: textEl ? textEl.value.slice(0, 90) + '...' : ''
+            };
+            document.getElementById('publish-target-input').value = '';
+            document.getElementById('publish-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('publish-target-input').focus(), 50);
+        }
+
+        function closePublishModal() {
+            document.getElementById('publish-modal').classList.add('hidden');
+            pendingLogEntry = null;
+        }
+
+        function confirmPublishLog() {
+            const target = document.getElementById('publish-target-input').value.trim();
+            if (!target) {
+                showToast('Въведете име на Facebook групата или лентата.', 'error');
+                return;
+            }
+
+            if (pendingLogEntry) {
+                const now = new Date();
+                const formattedDate = now.toLocaleDateString('bg-BG') + ' ' + now.toLocaleTimeString('bg-BG', { hour: '2-digit', minute: '2-digit' });
+
+                state.history.unshift({
+                    id: 'log_' + Date.now(),
+                    date: formattedDate,
+                    offerName: pendingLogEntry.offerName,
+                    target: target,
+                    snippet: pendingLogEntry.snippet
+                });
+
+                saveAllToStorage();
+                renderHistory();
+                updateKPIs();
+                showToast(`Записано в дневника за: ${target}`, 'success');
+            }
+            closePublishModal();
+        }
+
+        function renderHistory() {
+            const tbody = document.getElementById('history-table-body');
+            if (state.history.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-8 text-center text-slate-500 dark:text-slate-400 text-xs">
+                            Все още няма записани публикации. Натиснете бутона „Публикувано“ на някой от генерираните постове.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = state.history.map(item => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                    <td class="py-3 px-2 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${escapeHTML(item.date)}</td>
+                    <td class="py-3 px-2 font-semibold text-slate-800 dark:text-slate-200 text-xs">${escapeHTML(item.offerName)}</td>
+                    <td class="py-3 px-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">
+                            ${escapeHTML(item.target)}
+                        </span>
+                    </td>
+                    <td class="py-3 px-2 text-xs text-slate-600 dark:text-slate-400 max-w-xs truncate">${escapeHTML(item.snippet)}</td>
+                    <td class="py-3 px-2 text-right">
+                        <button onclick="deleteHistoryItem('${item.id}')" class="text-rose-500 hover:text-rose-700 p-1" title="Изтрий запис">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function deleteHistoryItem(id) {
+            state.history = state.history.filter(h => h.id !== id);
+            saveAllToStorage();
+            renderHistory();
+            updateKPIs();
+        }
+
+        function clearPublishHistory() {
+            state.history = [];
+            saveAllToStorage();
+            renderHistory();
+            updateKPIs();
+            showToast('Дневникът на публикациите е изчистен.', 'info');
+        }
+
+        // =========================================================================
+        // 7. ПРОСЛЕДЯВАНЕ НА СДЕЛКИ И 10% КОМИСИОННА В ЕВРО (€)
+        // =========================================================================
+        function updateSaleCommissionPreview() {
+            const offerId = document.getElementById('sale-offer-select').value;
+            const amount = parseFloat(document.getElementById('sale-amount').value) || 0;
+            const offer = state.offers.find(o => o.id === offerId);
+            const rate = offer ? offer.commissionRate : 10;
+
+            const commEuro = (amount * rate) / 100;
+            document.getElementById('preview-comm-rate').textContent = rate;
+            document.getElementById('preview-comm-euro').textContent = `${commEuro.toFixed(2)} €`;
+        }
+
+        function addSale(event) {
+            event.preventDefault();
+            const offerId = document.getElementById('sale-offer-select').value;
+            const source = document.getElementById('sale-source').value.trim();
+            const client = document.getElementById('sale-client').value.trim();
+            const amount = parseFloat(document.getElementById('sale-amount').value) || 0;
+            const status = document.getElementById('sale-status').value;
+
+            const offer = state.offers.find(o => o.id === offerId);
+            const offerName = offer ? offer.name : 'Партньорска оферта';
+            const rate = offer ? offer.commissionRate : 10;
+            const commEuro = parseFloat(((amount * rate) / 100).toFixed(2));
+
+            const newSale = {
+                id: 'sale_' + Date.now(),
+                date: new Date().toISOString().split('T')[0],
+                offerId,
+                offerName,
+                source,
+                client,
+                amount,
+                commissionRate: rate,
+                commissionEuro: commEuro,
+                status
+            };
+
+            state.sales.unshift(newSale);
+            saveAllToStorage();
+            renderSales();
+            updateKPIs();
+
+            document.getElementById('sale-source').value = '';
+            document.getElementById('sale-client').value = '';
+            document.getElementById('sale-amount').value = '';
+            updateSaleCommissionPreview();
+            showToast(`Сделката е записана! Вашата комисионна: +${commEuro.toFixed(2)} €`, 'success');
+        }
+
+        function updateSaleStatus(saleId, newStatus) {
+            const sale = state.sales.find(s => s.id === saleId);
+            if (sale) {
+                sale.status = newStatus;
+                saveAllToStorage();
+                renderSales();
+                updateKPIs();
+                showToast(`Статусът е променен на „${newStatus}“.`, 'info');
+            }
+        }
+
+        function deleteSale(saleId) {
+            state.sales = state.sales.filter(s => s.id !== saleId);
+            saveAllToStorage();
+            renderSales();
+            updateKPIs();
+            showToast('Сделката е премахната.', 'info');
+        }
+
+        function renderSales() {
+            const tbody = document.getElementById('sales-table-body');
+            if (state.sales.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-8 text-center text-slate-500 dark:text-slate-400 text-xs">
+                            Все още няма записани сделки. Добавете първата заявка от формата вляво.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = state.sales.map(sale => {
+                let statusColor = 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800';
+                if (sale.status === 'Потвърдена') {
+                    statusColor = 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800';
+                } else if (sale.status === 'Изплатена') {
+                    statusColor = 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800';
+                }
+
+                return `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                        <td class="py-3 px-2 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${escapeHTML(sale.date)}</td>
+                        <td class="py-3 px-2 font-semibold text-slate-900 dark:text-white text-xs">${escapeHTML(sale.offerName)}</td>
+                        <td class="py-3 px-2 text-xs">
+                            <div class="font-medium text-slate-700 dark:text-slate-300">${escapeHTML(sale.source)}</div>
+                            <div class="text-slate-500 dark:text-slate-400 text-[11px]">${escapeHTML(sale.client)}</div>
+                        </td>
+                        <td class="py-3 px-2 text-right font-medium text-xs whitespace-nowrap">${sale.amount.toFixed(2)} €</td>
+                        <td class="py-3 px-2 text-right font-extrabold text-emerald-600 dark:text-emerald-400 text-xs whitespace-nowrap">
+                            +${sale.commissionEuro.toFixed(2)} € <span class="text-[10px] font-normal text-slate-400">(${sale.commissionRate}%)</span>
+                        </td>
+                        <td class="py-3 px-2">
+                            <select onchange="updateSaleStatus('${sale.id}', this.value)" class="rounded-lg border px-2 py-1 text-xs font-semibold outline-none cursor-pointer ${statusColor}">
+                                <option value="Чакаща" ${sale.status === 'Чакаща' ? 'selected' : ''}>Чакаща</option>
+                                <option value="Потвърдена" ${sale.status === 'Потвърдена' ? 'selected' : ''}>Потвърдена</option>
+                                <option value="Изплатена" ${sale.status === 'Изплатена' ? 'selected' : ''}>Изплатена</option>
+                            </select>
+                        </td>
+                        <td class="py-3 px-2 text-right">
+                            <button onclick="deleteSale('${sale.id}')" class="text-rose-500 hover:text-rose-700 p-1" title="Изтрий сделка">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function updateKPIs() {
+            let turnover = 0;
+            let totalComm = 0;
+            let paidComm = 0;
+            let pendingComm = 0;
+
+            state.sales.forEach(s => {
+                turnover += s.amount;
+                totalComm += s.commissionEuro;
+                if (s.status === 'Изплатена') {
+                    paidComm += s.commissionEuro;
+                } else {
+                    pendingComm += s.commissionEuro;
+                }
+            });
+
+            document.getElementById('kpi-turnover').textContent = `${turnover.toFixed(2)} €`;
+            document.getElementById('kpi-total-commission').textContent = `${totalComm.toFixed(2)} €`;
+            document.getElementById('kpi-paid').textContent = `${paidComm.toFixed(2)} €`;
+            document.getElementById('kpi-pending').textContent = `${pendingComm.toFixed(2)} €`;
+            document.getElementById('kpi-posts-count').textContent = state.history.length;
+        }
+
+        function exportSalesCSV() {
+            if (state.sales.length === 0) {
+                showToast('Няма сделки за експортиране.', 'error');
+                return;
+            }
+
+            const headers = ['Дата', 'Партньорска оферта', 'Източник (FB Група/Лента)', 'Клиент / Бележка', 'Стойност сделка (EUR)', 'Процент (%)', 'Комисионна (EUR)', 'Статус'];
+            const rows = state.sales.map(s => [
+                s.date,
+                `"${s.offerName.replace(/"/g, '""')}"`,
+                `"${s.source.replace(/"/g, '""')}"`,
+                `"${s.client.replace(/"/g, '""')}"`,
+                s.amount.toFixed(2),
+                s.commissionRate,
+                s.commissionEuro.toFixed(2),
+                s.status
+            ]);
+
+            // Добавяме UTF-8 BOM (\uFEFF), за да се чете кирилицата коректно в Excel
+            const csvContent = '\uFEFF' + [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `Otchet_Komisionni_10_Percent_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast('CSV отчетът е изтеглен успешно!', 'success');
+        }
+
+        // =========================================================================
+        // 8. НАСТРОЙКИ И ПОМОЩНИ ФУНКЦИИ
+        // =========================================================================
+        function openSettingsModal() {
+            document.getElementById('gemini-api-key-input').value = state.geminiApiKey;
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        function saveSettings() {
+            state.geminiApiKey = document.getElementById('gemini-api-key-input').value.trim();
+            saveAllToStorage();
+            updateAIStatusUI();
+            closeSettingsModal();
+            showToast('Настройките са запазени.', 'success');
+        }
+
+        function updateAIStatusUI() {
+            const badge = document.getElementById('ai-status-badge');
+            const geminiBtn = document.getElementById('btn-gemini-generate');
+            if (state.geminiApiKey) {
+                badge.textContent = 'Gemini AI + Шаблони';
+                geminiBtn.classList.remove('hidden');
+            } else {
+                badge.textContent = 'Шаблонен режим';
+                geminiBtn.classList.add('hidden');
+            }
+        }
+
+        function resetDemoData() {
+            state.offers = [...DEFAULT_OFFERS];
+            saveAllToStorage();
+            populateOfferDropdowns();
+            renderOffers();
+            closeSettingsModal();
+            showToast('Примерните оферти са възстановени.', 'info');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            let bgClass = 'bg-slate-900 text-white border-slate-700';
+            if (type === 'success') bgClass = 'bg-emerald-600 text-white border-emerald-500';
+            if (type === 'error') bgClass = 'bg-rose-600 text-white border-rose-500';
+
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-semibold flex items-center gap-2 fade-in ${bgClass}`;
+            toast.textContent = message;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function escapeAttr(str) {
+            return escapeHTML(str).replace(/\n/g, ' ');
+        }
+
+        // Старт при зареждане на страницата
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
+```
